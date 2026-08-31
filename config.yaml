@@ -1,0 +1,15 @@
+vault_path: /Users/Dron/Documents/ObsidianVault/Dron
+export_dir: Wiki/Cursor
+projects_dir: Projects
+chats_dir: Chats
+calendar_dir: Calendar
+manifest_file: .export-manifest.json
+verbosity: 2
+timezone: Europe/Kyiv
+tags:
+  - cursor
+  - cursor-chat
+project_tags:
+  - cursor
+  - cursor-project
+cursor_chronicle_python: /Users/Dron/Library/Application Support/pipx/venvs/cursor-chronicle/bin/python
