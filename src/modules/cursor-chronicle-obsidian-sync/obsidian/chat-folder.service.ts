@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { parse as parseYaml, stringify } from 'yaml';
-import { LeeConfigService } from '../config/lee-config.service';
+import { CursorChronicleObsidianSyncConfigService } from '../config/cursor-chronicle-obsidian-sync-config.service';
 import { NoteWriterService } from './note-writer.service';
 
 export type ChatHubSyncFields = {
@@ -33,7 +33,7 @@ export class ChatFolderService {
   private readonly logger = new Logger(ChatFolderService.name);
 
   constructor(
-    private readonly config: LeeConfigService,
+    private readonly config: CursorChronicleObsidianSyncConfigService,
     private readonly notes: NoteWriterService,
   ) {}
 

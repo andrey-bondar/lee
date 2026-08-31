@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { stringify } from 'yaml';
-import { LeeConfigService } from '../config/lee-config.service';
+import { CursorChronicleObsidianSyncConfigService } from '../config/cursor-chronicle-obsidian-sync-config.service';
 import { NoteWriterService } from './note-writer.service';
 import { projectNoteRel, sanitizeProjectName } from './path.util';
 
@@ -9,7 +9,7 @@ export class ProjectNotesService {
   private readonly logger = new Logger(ProjectNotesService.name);
 
   constructor(
-    private readonly config: LeeConfigService,
+    private readonly config: CursorChronicleObsidianSyncConfigService,
     private readonly notes: NoteWriterService,
   ) {}
 

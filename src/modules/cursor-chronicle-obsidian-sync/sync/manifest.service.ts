@@ -1,14 +1,14 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { dirname } from 'path';
-import { LeeConfigService } from '../config/lee-config.service';
+import { CursorChronicleObsidianSyncConfigService } from '../config/cursor-chronicle-obsidian-sync-config.service';
 import { emptyManifest, ExportManifest } from './manifest.types';
 
 @Injectable()
 export class ManifestService {
   private readonly logger = new Logger(ManifestService.name);
 
-  constructor(private readonly config: LeeConfigService) {}
+  constructor(private readonly config: CursorChronicleObsidianSyncConfigService) {}
 
   load(): ExportManifest {
     const path = this.config.manifestPath;
