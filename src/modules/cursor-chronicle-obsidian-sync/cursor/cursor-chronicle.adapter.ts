@@ -4,7 +4,7 @@ import { createInterface } from 'readline';
 import { writeFileSync, unlinkSync, mkdtempSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { LeeConfigService } from '../config/lee-config.service';
+import { CursorChronicleObsidianSyncConfigService } from '../config/cursor-chronicle-obsidian-sync-config.service';
 import { CursorDialog, CursorExportResult } from './cursor.types';
 
 export type ListDialogOptions = {
@@ -17,7 +17,7 @@ export type ListDialogOptions = {
 export class CursorChronicleAdapter {
   private readonly logger = new Logger(CursorChronicleAdapter.name);
 
-  constructor(private readonly config: LeeConfigService) {}
+  constructor(private readonly config: CursorChronicleObsidianSyncConfigService) {}
 
   async listDialogs(options: ListDialogOptions = {}): Promise<CursorDialog[]> {
     const args = ['list'];

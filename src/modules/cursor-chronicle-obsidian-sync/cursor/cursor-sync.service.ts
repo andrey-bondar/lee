@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { LeeConfigService } from '../config/lee-config.service';
+import { CursorChronicleObsidianSyncConfigService } from '../config/cursor-chronicle-obsidian-sync-config.service';
 import { CursorChronicleAdapter } from './cursor-chronicle.adapter';
 import { CursorDialog, CursorExportResult } from './cursor.types';
 import { ChatFolderService } from '../obsidian/chat-folder.service';
@@ -30,7 +30,7 @@ export class CursorSyncService {
   private readonly logger = new Logger(CursorSyncService.name);
 
   constructor(
-    private readonly config: LeeConfigService,
+    private readonly config: CursorChronicleObsidianSyncConfigService,
     private readonly chronicle: CursorChronicleAdapter,
     private readonly manifestService: ManifestService,
     private readonly notes: NoteWriterService,

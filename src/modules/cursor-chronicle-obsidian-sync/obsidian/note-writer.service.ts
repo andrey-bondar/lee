@@ -11,13 +11,13 @@ import {
   writeFileSync,
 } from 'fs';
 import { dirname, join } from 'path';
-import { LeeConfigService } from '../config/lee-config.service';
+import { CursorChronicleObsidianSyncConfigService } from '../config/cursor-chronicle-obsidian-sync-config.service';
 
 @Injectable()
 export class NoteWriterService {
   private readonly logger = new Logger(NoteWriterService.name);
 
-  constructor(private readonly config: LeeConfigService) {}
+  constructor(private readonly config: CursorChronicleObsidianSyncConfigService) {}
 
   writeFile(absolutePath: string, content: string, dryRun: boolean): void {
     if (dryRun) {

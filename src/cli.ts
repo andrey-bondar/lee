@@ -1,18 +1,20 @@
 import { NestFactory } from '@nestjs/core';
 import { Command } from 'commander';
 import { AppModule } from './app.module';
-import { CursorSyncService } from './cursor/cursor-sync.service';
+import { CursorSyncService } from './modules/cursor-chronicle-obsidian-sync/cursor/cursor-sync.service';
 
 async function bootstrap() {
   const program = new Command();
   program
     .name('lee')
-    .description('Obsidian knowledge-base enrichment service')
+    .description('Lee AI-assistant enrichment CLI')
     .version('0.1.0');
 
   program
     .command('sync:cursor')
-    .description('Incrementally export Cursor chats into the Obsidian vault')
+    .description(
+      'cursor-chronicle-obsidian-sync: export Cursor chats into the Obsidian vault',
+    )
     .option('--dry-run', 'List/export without writing files', false)
     .option('--force-all', 'Re-export all matching dialogs', false)
     .option(

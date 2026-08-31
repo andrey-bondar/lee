@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { join } from 'path';
-import { LeeConfigService } from '../config/lee-config.service';
+import { CursorChronicleObsidianSyncConfigService } from '../config/cursor-chronicle-obsidian-sync-config.service';
 import { NoteWriterService } from './note-writer.service';
 import { chatWikilinkPath, projectWikilink } from './path.util';
 
@@ -17,7 +17,7 @@ export type IndexEntry = {
 @Injectable()
 export class IndexService {
   constructor(
-    private readonly config: LeeConfigService,
+    private readonly config: CursorChronicleObsidianSyncConfigService,
     private readonly notes: NoteWriterService,
   ) {}
 
